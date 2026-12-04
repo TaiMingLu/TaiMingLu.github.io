@@ -136,6 +136,12 @@ body.dark .name {
     font-size: 15.5px;
     line-height: 1.62;
 }
+/* no word left on a line of its own, where the browser can arrange it */
+.intro-text p, .news li { text-wrap: pretty; }
+/* a mascot or a mark stays on the line of the word it belongs to; the last two names of a list stay together */
+.keep, .last { white-space: nowrap; }
+/* a university's name is one link in two pieces, so its last word can hold the mascot; both light up together */
+.intro-text .uni:hover a { color: var(--hover); }
 .intro-text .logo { width: auto; margin-left: 1px; }
 
 .contact {
@@ -359,6 +365,8 @@ body.dark .feature .paper_links:hover { color: #00ff9f; }
     transition: box-shadow .3s ease;
 }
 .paper:hover .teaser { box-shadow: 0 0 0 1px var(--rule-2); }
+/* a scene shows once the script has sized it to its frame */
+.teaser .sc:not([style*="--s"]) { visibility: hidden; }
 
 /* the teaser frame holds the scene, the paper's TL;DR over it, and the button that switches between them */
 .frame { position: relative; }

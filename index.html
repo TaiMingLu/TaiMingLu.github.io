@@ -10,6 +10,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link id="favicon" rel="icon" type="image/x-icon" href="./pics/avatar/favicon.ico">
     <link rel="shortcut icon" href="pics/avatar/favicon64.png" type="image/x-icon">
+    <link rel="preload" as="font" type="font/woff2" href="styles/fonts/Lato-Regular.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="styles/fonts/Candara-Bold.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="styles/fonts/HindMadurai-Bold.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="styles/fonts/EBGaramond-Regular.woff2" crossorigin media="(min-width: 721px)">
+    <link rel="preload" as="font" type="font/woff2" href="styles/fonts/EBGaramond-Bold.woff2" crossorigin media="(min-width: 721px)">
+    <link rel="preload" as="script" href="scripts/authors.js">
+    <link rel="preload" as="script" href="scripts/feature.js">
+    <link rel="preload" as="script" href="scripts/teasers.js">
+    <link rel="preload" as="script" href="scripts/tldr.js">
     <link rel="stylesheet" type="text/css" href="styles/fonts_styles.css">
     <link rel="stylesheet" type="text/css" href="styles/botton_styles.css">
     <link rel="stylesheet" type="text/css" href="styles/site.css">
@@ -20,30 +29,28 @@
     <header class="cover">
         <div class="cover-in">
         <div class="theme-toggle-wrapper">
-            <button class="theme-toggle" type="button" title="Toggle theme" aria-label="Toggle theme"></button>
+            <button class="theme-toggle" type="button" title="Toggle theme" aria-label="Toggle theme"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="1em" height="1em" fill="currentColor" class="theme-toggle__expand" viewBox="0 0 32 32"> <defs> <clipPath id="theme-toggle__expand__cutout"> <path d="M0-11h25a1 1 0 0017 13v30H0Z" /> </clipPath> </defs> <g clip-path="url(#theme-toggle__expand__cutout)"> <circle cx="16" cy="16" r="8.4" /> <path d="M18.3 3.2c0 1.3-1 2.3-2.3 2.3s-2.3-1-2.3-2.3S14.7.9 16 .9s2.3 1 2.3 2.3zm-4.6 25.6c0-1.3 1-2.3 2.3-2.3s2.3 1 2.3 2.3-1 2.3-2.3 2.3-2.3-1-2.3-2.3zm15.1-10.5c-1.3 0-2.3-1-2.3-2.3s1-2.3 2.3-2.3 2.3 1 2.3 2.3-1 2.3-2.3 2.3zM3.2 13.7c1.3 0 2.3 1 2.3 2.3s-1 2.3-2.3 2.3S.9 17.3.9 16s1-2.3 2.3-2.3zm5.8-7C9 7.9 7.9 9 6.7 9S4.4 8 4.4 6.7s1-2.3 2.3-2.3S9 5.4 9 6.7zm16.3 21c-1.3 0-2.3-1-2.3-2.3s1-2.3 2.3-2.3 2.3 1 2.3 2.3-1 2.3-2.3 2.3zm2.4-21c0 1.3-1 2.3-2.3 2.3S23 7.9 23 6.7s1-2.3 2.3-2.3 2.4 1 2.4 2.3zM6.7 23C8 23 9 24 9 25.3s-1 2.3-2.3 2.3-2.3-1-2.3-2.3 1-2.3 2.3-2.3z" /> </g> </svg></button>
+            <script type="module" src="scripts/main.js" async></script>
         </div>
         <div class="site">
         <div class="intro">
             <h1 class="name">Taiming Lu</h1>
             <figure class="intro-photo">
-                <img class="profile-photo" alt="Taiming Lu" src="pics/photos/photo_super_resolution.webp">
+                <img class="profile-photo" alt="Taiming Lu" src="pics/photos/photo_480.webp" decoding="async">
                 <figcaption>@EMNLP 2024</figcaption>
             </figure>
             <div class="intro-text">
                 <p>
-                    I am a second year PhD student at <a href="https://www.princeton.edu">Princeton University</a>
-                    <img class="logo" src="pics/logos/princeton.svg" alt="pton" style="height: 0.85em; vertical-align: -1.45px;">, advised by <a href="https://liuzhuang13.github.io">Zhuang Liu</a>.
+                    I am a second year PhD student at <span class="uni"><a href="https://www.princeton.edu">Princeton</a> <span class="keep"><a href="https://www.princeton.edu" tabindex="-1">University</a>&nbsp;<img class="logo" src="pics/logos/princeton.svg" alt="pton" style="height: 0.85em; vertical-align: -1.45px;">,</span></span> advised by <a href="https://liuzhuang13.github.io">Zhuang&nbsp;Liu</a>.
                 </p>
-                <p>Previously, I was an undergrad at
-                    <a href="https://www.jhu.edu/">Johns Hopkins University</a>
-                    <img class="logo" src="pics/logos/jhu_blue_jay.svg" alt="GO HOP!" style="height: 1.2em; vertical-align: -3.65px; margin-left: -2px; margin-right: -2px;">,
-                    majoring in Computer Science, Applied Math, and Economics.
-                    At Hopkins, I was fortunate to be advised by
+                <p>Previously, I was an undergrad in Computer Science, Applied Math, and Economics at
+                    <span class="uni"><a href="https://www.jhu.edu/">Johns Hopkins</a> <span class="keep"><a href="https://www.jhu.edu/" tabindex="-1">University</a>&nbsp;<img class="logo" src="pics/logos/jhu_blue_jay.svg" alt="GO HOP!" style="height: 1.2em; vertical-align: -3.65px; margin-left: -2px; margin-right: -2px;">,</span></span>
+                    where I was fortunate to be advised by
                     <a href="https://beckschen.github.io">Jieneng Chen</a>
                     and Prof.
                     <a href="https://danielkhashabi.com/">Daniel Khashabi</a>,
-                    <a href="https://www.cs.jhu.edu/~phi/">Phillip Koehn</a>, and
-                    <a href="https://www.cs.jhu.edu/~ayuille/">Alan Yuille</a>.
+                    <span class="last"><a href="https://www.cs.jhu.edu/~phi/">Philipp Koehn</a>, and
+                    <a href="https://www.cs.jhu.edu/~ayuille/">Alan Yuille</a>.</span>
                 </p>
                 <p>
                     My current interest is in agents (1) as scientists and (2) in the physical world.
@@ -62,13 +69,13 @@
         <section class="news-block" id="news">
             <h2 class="section-title">News</h2>
             <ul class="news news-cols">
-                <li>We released <a href="https://ai-scientist.world/" class="highlight-link">Scientist World</a> 🪐, a world for AI-Scientists!</li>
-                <li>2 papers accepted to NeurIPS 2026: <a href="#strategist" class="highlight-link2">Strategist</a> and <a href="#distill" class="highlight-link">Strong Teacher Not Needed?</a>. I will be in Atlanta 🎉</li>
-                <li>Selected <a href="https://www.cs.jhu.edu/news/celebrating-the-2025-department-and-school-awardees/">Michael J. Muuss Undergraduate Research Award</a> at JHU 🎇.</li>
-                <li>Genex accepted by ICLR 🥳.</li>
-                <li>Selected Finalist for <a href="https://cra.org/crn/2025/01/recipients-of-the-2024-2025-cra-outstanding-undergraduate-research-award-announced/">CRA's Outstanding Undergraduate Researcher Award</a> 🫡.</li>
-                <li><a href="https://arxiv.org/abs/2411.11844" class="highlight-link2">GenEx (Generative World Explorer)</a> is on arXiv! View our demo on <a href="https://generative-world-explorer.github.io/" class="highlight-link">project website</a> or <a href="https://www.youtube.com/watch?v=cf4apIcnPtU&t=1s">YouTube</a> <img src="pics/logos/genex.png" alt="Gnerative an Explorable World" style="height: 1em; width: auto; vertical-align: -1.3px; margin-left: 0px; margin-right: 1px;"> ! <!-- We are on 🤗 #1 <a href="https://huggingface.co/papers/2411.11844">Hugging Face Daily Papers</a>. --></li>
-                <li>Poster presentation at EMNLP 🥸.</li>
+                <li>We released <a href="https://ai-scientist.world/" class="highlight-link">Scientist World</a>&nbsp;🪐, a world for AI-Scientists!</li>
+                <li>2 papers accepted to NeurIPS 2026: <a href="#strategist" class="highlight-link2">Strategist</a> and <a href="#distill" class="highlight-link">Strong Teacher Not Needed?</a>. I will be in Atlanta&nbsp;🎉</li>
+                <li>Selected <a href="https://www.cs.jhu.edu/news/celebrating-the-2025-department-and-school-awardees/">Michael J. Muuss Undergraduate Research Award</a> at JHU&nbsp;🎇.</li>
+                <li>Genex accepted by ICLR&nbsp;🥳.</li>
+                <li>Selected Finalist for <a href="https://cra.org/crn/2025/01/recipients-of-the-2024-2025-cra-outstanding-undergraduate-research-award-announced/">CRA's Outstanding Undergraduate Researcher Award</a>&nbsp;🫡.</li>
+                <li><a href="https://arxiv.org/abs/2411.11844" class="highlight-link2">GenEx (Generative World Explorer)</a> is on arXiv! View our demo on <a href="https://generative-world-explorer.github.io/" class="highlight-link">project website</a> or <span class="keep"><a href="https://www.youtube.com/watch?v=cf4apIcnPtU&t=1s">YouTube</a>&nbsp;<img src="pics/logos/genex.png" alt="Gnerative an Explorable World" style="height: 1em; width: auto; vertical-align: -1.3px; margin-left: 0px; margin-right: 1px;">&nbsp;!</span> <!-- We are on 🤗 #1 <a href="https://huggingface.co/papers/2411.11844">Hugging Face Daily Papers</a>. --></li>
+                <li>Poster presentation at EMNLP&nbsp;🥸.</li>
             </ul>
         </section>
 
@@ -348,6 +355,11 @@ prevails in…”</span></div><div class="a it-j up" style="left:165px;top:102px
                 </ul>
             </section>
 
+            <script src="scripts/authors.js"></script>
+            <script src="scripts/feature.js"></script>
+            <script src="scripts/teasers.js"></script>
+            <script src="scripts/tldr.js"></script>
+
             <footer class="foot">
                 <div class="globe">
                     <script type="text/javascript" id="clstr_globe"
@@ -358,12 +370,7 @@ prevails in…”</span></div><div class="a it-j up" style="left:165px;top:102px
         </div>
     </div>
 
-    <script src="./scripts/favicon-controller.js" defer></script>
-    <script type="module" src="scripts/main.js"></script>
-    <script src="scripts/authors.js" defer></script>
-    <script src="scripts/feature.js" defer></script>
-    <script src="scripts/teasers.js" defer></script>
-    <script src="scripts/tldr.js" defer></script>
+    <script src="./scripts/favicon-controller.js" async></script>
 </body>
 
 </html>

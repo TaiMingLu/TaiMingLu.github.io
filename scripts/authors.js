@@ -16,15 +16,18 @@
     });
 
     // Each piece is measured once per font; after that a fit is arithmetic, so a card that is changing
-    // size can be refitted on every frame.
-    const measure = l => {
+    // size can be refitted on every frame. The measuring copies of all lists go in together and are read
+    // together, so the page is laid out once for all of them.
+    const probe = l => {
         const m = l.p.cloneNode(false);
         m.style.cssText = 'position:absolute;left:0;top:0;visibility:hidden;width:max-content;overflow:visible;margin:0';
         m.innerHTML = l.names.map(n => `<span>${n}</span>`).join('') + '<span>, </span><span>, et al.</span><span>…</span>';
         l.p.parentNode.appendChild(m);
+        return m;
+    };
+    const read = (l, m) => {
         const f = parseFloat(getComputedStyle(m).fontSize) || 1;
         const ws = [...m.children].map(c => c.getBoundingClientRect().width / f);
-        m.remove();
         const n = l.names.length;
         // a list that is not on the page right now (the small row on a phone) has no widths yet
         l.w = ws[n] > 0 ? { names: ws.slice(0, n), sep: ws[n], etal: ws[n + 1], dots: ws[n + 2] } : null;
@@ -50,11 +53,12 @@
     };
 
     const fit = ls => {
-        // read everything first, then write
-        const plans = ls.map(l => {
-            if (!l.w) measure(l);
-            return l.w && plan(l, l.p.clientWidth - 1, parseFloat(getComputedStyle(l.p).fontSize));
-        });
+        // put the measuring copies in, read everything, take them out, then write
+        const fresh = ls.filter(l => !l.w);
+        const probes = fresh.map(probe);
+        fresh.forEach((l, i) => read(l, probes[i]));
+        const plans = ls.map(l => l.w && plan(l, l.p.clientWidth - 1, parseFloat(getComputedStyle(l.p).fontSize)));
+        probes.forEach(m => m.remove());
         ls.forEach((l, i) => {
             if (!plans[i]) return;
             const [head, last] = plans[i];

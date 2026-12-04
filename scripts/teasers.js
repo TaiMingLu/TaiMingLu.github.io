@@ -8,8 +8,10 @@
     /* ---------- scale scenes to the teaser box ---------- */
 
     const settled = new Map();  // teaser -> timer: a still scene repaints once its size has stopped changing
+    const widths = new WeakMap();   // teaser -> its width, so a frame never has to ask the page for it
     const ro = new ResizeObserver(entries => entries.forEach(e => {
         const sc = e.target.querySelector('.sc');
+        widths.set(e.target, e.contentRect.width);
         if (sc) sc.style.setProperty('--s', e.contentRect.width / 240);
         clearTimeout(settled.get(e.target));
         settled.set(e.target, setTimeout(() => {
@@ -33,7 +35,8 @@
     };
     // canvases are sized to the pixels they occupy on screen
     const fit = (cv, w, h) => {
-        const k = Math.min(4, Math.max(1, (cv.closest('.teaser').clientWidth / 240) * (devicePixelRatio || 1)));
+        const box = cv._box || (cv._box = cv.closest('.teaser'));
+        const k = Math.min(4, Math.max(1, ((widths.get(box) || box.clientWidth) / 240) * (devicePixelRatio || 1)));
         const W = Math.round(w * k), H = Math.round(h * k);
         if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
         return k;
