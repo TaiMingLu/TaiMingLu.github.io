@@ -216,6 +216,16 @@ body.dark .tl { font-family: 'Play', sans-serif; }
     letter-spacing: .01em;
     color: var(--ink-2);
 }
+/* a course I assisted, not one I took */
+.c .role {
+    margin-left: 7px;
+    padding: 1px 4px 0;
+    border: 1px solid var(--c);
+    font: 700 9.5px/1.3 'Lato', 'Hind Madurai', Verdana, sans-serif;
+    letter-spacing: .07em;
+    color: var(--ink);
+}
+body.dark .c .role { font-family: 'Play', sans-serif; color: #dce5e9; }
 body.dark .c .t { font-family: 'Play', 'Hind Madurai', sans-serif; font-size: 13px; color: #dce5e9; }
 body.dark .c .n { font-family: 'Play', sans-serif; font-size: 11px; }
 body.dark .c > a:hover::after, body.dark .c > a:focus-visible::after { color: var(--c); }
