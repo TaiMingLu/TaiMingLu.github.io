@@ -20,7 +20,9 @@ function initializeThemeController() {
 
     // Apply the system theme on load (Currently forcing dark for testing)
     const savedTheme = localStorage.getItem('sessionTheme') || initialPreference;
-    setTheme('light'); // Force dark mode for testing
+    // Every visit opens light. Within a visit the theme is kept from page to page: by now the script beside
+    // the switch has turned dark mode on if the page before was left in it.
+    setTheme(document.body.classList.contains('dark') ? 'dark' : 'light');
     // setTheme(savedTheme); // In future, comment out the above line and uncomment this one for user/system theme
 
     // Apply colors immediately so .paper-splitter matches the chosen theme
@@ -28,6 +30,25 @@ function initializeThemeController() {
 
     // Save the system preference
     localStorage.setItem('systemTheme', initialPreference);
+
+    // remember the theme on the way out, for the next page of this visit
+    addEventListener('pagehide', () => {
+        try {
+            if (document.body.classList.contains('dark')) sessionStorage.setItem('dark', Date.now());
+            else sessionStorage.removeItem('dark');
+        } catch (e) { /* no storage: every page opens light */ }
+    });
+    // a page the Back button brings back as it was takes the theme the visit is in now
+    addEventListener('pageshow', (event) => {
+        if (!event.persisted) return;
+        let dark;
+        try { dark = !!sessionStorage.getItem('dark'); } catch (e) { return; }
+        if (dark === document.body.classList.contains('dark')) return;
+        setTheme(dark ? 'dark' : 'light');
+        const button = document.querySelector('.theme-toggle');
+        if (button) button.classList.toggle('theme-toggle--toggled', dark);
+        applyColorsBasedOnTheme();
+    });
 }
 
 function setupThemeController() {

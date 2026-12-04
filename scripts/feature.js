@@ -124,6 +124,8 @@
             papers[reg] = { reg, x: cx + Math.cos(b) * rx, y: cy + Math.sin(b) * ry, r: tilt[reg], d: .02 + ((i + 3) % NREG) * .045 };
         });
         inner.style.setProperty('--lx', cx.toFixed(1) + 'px');
+        inner.style.setProperty('--py', cy.toFixed(1) + 'px');
+        inner.style.setProperty('--pr', R.toFixed(1) + 'px');
         inner.style.setProperty('--ly', (cy + R * (narrow ? 1.5 : 1.5)).toFixed(1) + 'px');
     };
 

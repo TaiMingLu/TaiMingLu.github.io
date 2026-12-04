@@ -175,13 +175,13 @@ body.dark .contact-links:hover { color: #00ff9f; }
     object-position: 50% 30%;
     background: var(--rule);
 }
-body.dark .profile-photo { box-shadow: 0 0 0 1px #05d9e8; }
 .intro-photo figcaption {
     margin-top: 6px;
     font: 400 12px/1 'Candara', 'Hind Madurai', sans-serif;
     color: var(--ink-3);
 }
-body.dark .intro-photo figcaption { font-family: 'Play', sans-serif; }
+/* no picture in the dark */
+body.dark .intro-photo { display: none; }
 
 .news-block,
 .picks { margin-top: var(--gap); }
