@@ -14,7 +14,10 @@ function applyColorsBasedOnTheme() {
 
   const splitters = document.querySelectorAll('.paper-splitter');
   splitters.forEach((splitter, index) => {
-      splitter.style.borderLeftColor = colors[index % colors.length];
+      const color = colors[index % colors.length];
+      splitter.style.borderLeftColor = color;
+      const paper = splitter.closest('.paper');
+      if (paper) paper.style.setProperty('--paper-color', color);
   });
 }
 
