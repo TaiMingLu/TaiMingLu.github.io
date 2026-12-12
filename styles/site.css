@@ -486,6 +486,39 @@ body.dark .author { color: #929292; }
 body.dark a.author:hover { color: #fff; }
 body.dark .author_myself { color: #fff; }
 
+/* "et al." stands for names: pointing at it, or pressing it, unfolds the whole list over the lines below.
+   The box starts around the one line (--h0) and grows to the list (--h1) while the names come in. */
+.au-h { display: none; }
+.au-p { cursor: pointer; }
+.au-p:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.authors.open { position: relative; z-index: 6; overflow: visible; white-space: normal; }
+.authors.open .au {
+    display: block;
+    position: relative;
+    top: -4px;
+    height: var(--h0);
+    margin: 0 -10px;
+    padding: 4px 10px 8px;
+    overflow: hidden;
+    background: var(--bg);
+    box-shadow: 0 0 0 1px transparent;
+    transition: height .2s cubic-bezier(.4, 0, .6, 1), box-shadow .2s ease;
+}
+.authors.open.in .au {
+    height: var(--h1);
+    box-shadow: 0 0 0 1px var(--rule-2);
+    transition: height .36s cubic-bezier(.22, .61, .36, 1), box-shadow .12s ease;
+}
+.authors.open .au-h { display: inline; opacity: 0; transition: opacity .14s ease; }
+.authors.open.in .au-h { opacity: 1; transition: opacity .2s ease-out; }
+.authors.open .au-p { display: none; }
+.authors.back .au-p { animation: au-back .24s ease both; }
+@keyframes au-back { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+    .authors.open .au, .authors.open .au-h, .authors.open.in .au, .authors.open.in .au-h { transition: none; }
+    .authors.back .au-p { animation: none; }
+}
+
 .meta {
     display: flex;
     align-items: baseline;

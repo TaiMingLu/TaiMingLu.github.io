@@ -52,6 +52,94 @@
         return me >= 2 ? [1, me] : [me + 1, -1];
     };
 
+    // "et al." stands for names. Pointing at it, or pressing it, unfolds the whole list over the lines
+    // below; the line itself keeps its height, so nothing on the page moves.
+    const held = (names, mark) => `<span class="au-h">${names.join(', ')}</span>`
+        + `<span class="au-p" role="button" tabindex="0" aria-label="Show all authors">${mark}</span>`;
+    let open = null, kept = false, wait = 0;
+    const calm = matchMedia('(prefers-reduced-motion: reduce)');
+    const folding = new Map();      // a list on its way back to one line, and the timer that ends it
+    const finish = p => {
+        clearTimeout(folding.get(p));
+        folding.delete(p);
+        p.classList.remove('open', 'in');
+        p.style.height = '';
+        p.style.removeProperty('--h0');
+        p.style.removeProperty('--h1');
+    };
+    // now: no folding, straight back to the line (the list is about to be fitted again);
+    // focus: the keyboard closed it, so the focus goes back to the mark once it is there again
+    const close = (now, focus) => {
+        clearTimeout(wait);
+        if (!open) return;
+        const p = open;
+        open = null;
+        kept = false;
+        p.classList.remove('in');
+        const end = () => {
+            finish(p);
+            const m = focus && p.querySelector('.au-p');
+            if (m) m.focus();
+        };
+        if (now || calm.matches) return end();
+        folding.set(p, setTimeout(() => {
+            end();
+            p.classList.add('back');
+            setTimeout(() => p.classList.remove('back'), 260);
+        }, 220));
+    };
+    const show = (p, keep) => {
+        clearTimeout(wait);
+        if (open !== p) {
+            close();
+            if (folding.has(p)) {
+                // it was folding: it unfolds again from where it is
+                clearTimeout(folding.get(p));
+                folding.delete(p);
+            } else {
+                // the box starts around the one line and grows to the height of the whole list
+                const line = p.getBoundingClientRect().height;
+                p.style.height = line + 'px';
+                p.classList.remove('back');
+                p.classList.add('open');
+                const box = p.firstElementChild, pad = getComputedStyle(box);
+                box.style.height = 'auto';
+                p.style.setProperty('--h1', box.getBoundingClientRect().height + 'px');
+                box.style.height = '';
+                p.style.setProperty('--h0', line + parseFloat(pad.paddingTop) + parseFloat(pad.paddingBottom) + 'px');
+                box.getBoundingClientRect();
+            }
+            p.classList.add('in');
+            open = p;
+        }
+        kept = kept || keep;
+    };
+    const mark = e => e.target instanceof Element ? e.target.closest('.au-p') : null;
+    document.addEventListener('pointerover', e => {
+        const m = e.pointerType === 'mouse' && mark(e);
+        if (!m) return;
+        clearTimeout(wait);
+        wait = setTimeout(() => { if (m.isConnected) show(m.closest('.authors'), false); }, 90);
+    });
+    document.addEventListener('pointerout', e => { if (mark(e)) clearTimeout(wait); });
+    document.addEventListener('click', e => {
+        const m = mark(e);
+        if (m) show(m.closest('.authors'), true);
+    });
+    document.addEventListener('pointerdown', e => { if (open && !open.contains(e.target)) close(); });
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && open) {
+            close(false, open.contains(document.activeElement));
+        } else if ((e.key === 'Enter' || e.key === ' ') && mark(e)) {
+            e.preventDefault();
+            const p = e.target.closest('.authors');
+            show(p, true);
+            const first = p.querySelector('.au-h a');
+            if (first) first.focus();
+        }
+    });
+    addEventListener('resize', () => { close(true); [...folding.keys()].forEach(finish); });
+
     const fit = ls => {
         // put the measuring copies in, read everything, take them out, then write
         const fresh = ls.filter(l => !l.w);
@@ -65,9 +153,14 @@
             const key = head + ':' + last;
             if (key === l.shown) return;
             l.shown = key;
-            const parts = l.names.slice(0, head);
-            if (last >= head) parts.push('…', l.names[last]);
-            l.p.innerHTML = parts.join(', ') + (Math.max(head, last + 1) < l.names.length ? ', et al.' : '');
+            // the names that do not fit stay in the line, hidden behind the mark that stands for them
+            const end = Math.max(head, last + 1);
+            let line = l.names.slice(0, head).join(', ');
+            if (last >= head) line += ', ' + held(l.names.slice(head, last), '…') + ', ' + l.names[last];
+            if (end < l.names.length) line += ', ' + held(l.names.slice(end), 'et al.');
+            if (open === l.p) close(true);
+            if (folding.has(l.p)) finish(l.p);
+            l.p.innerHTML = `<span class="au">${line}</span>`;
         });
     };
 
@@ -79,6 +172,11 @@
     };
     // other fonts, other widths
     const remeasure = () => { lists.forEach(l => { l.w = null; }); refit(); };
+
+    lists.forEach(({ p }) => {
+        p.addEventListener('pointerleave', e => { if (open === p && !kept && e.pointerType === 'mouse') close(); });
+        p.addEventListener('focusout', e => { if (open === p && kept && e.relatedTarget && !p.contains(e.relatedTarget)) close(); });
+    });
 
     fit(lists);
     addEventListener('resize', refit);
@@ -94,7 +192,7 @@
             entries.forEach(e => {
                 const l = byCard.get(e.target), w = Math.round(e.contentRect.width * 2);
                 if (!l || w === l.cardW) return;
-                if (l.cardW >= 0) dirty.add(l);
+                if (l.cardW >= 0) { dirty.add(l); if (open === l.p) close(true); }
                 l.cardW = w;
             });
             if (!dirty.size || frame) return;
